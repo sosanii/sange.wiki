@@ -30,17 +30,33 @@ Local filtering searches only loaded rows. Whole-collection search is a separate
 - **Standard / Data saver** stream preferences and a **Preload** switch.
 - Desktop crossfade, requiring preloading; Android keeps crossfade disabled.
 - System media controls and Android background playback.
+- Seek using the supplied track waveform in the desktop track page or expanded Android player. If the image is missing or unsupported, the normal progress line remains available.
 
 Stream preferences select among formats actually returned by SoundCloud. They do not guarantee a bitrate. Preview-only tracks are identified; full playback does not silently substitute a preview. Preloading and temporary HLS caching are not a persistent offline library.
 
 ## Profiles, playlists and comments
 
 - Artist profiles, followers/following, related artists and public profile links.
+- Follow or unfollow artists from profiles and player controls. Subscriptions belong to the signed-in SoundCloud account; actions wait for initial synchronization.
 - Track likes and reposts; supported playlist likes and reposts.
 - Create playlists and edit owned playlists: title, description, privacy, order and track removals.
 - Read track comments, publish timed or untimed comments, seek to timestamps and open commenter profiles.
 
 Playlist editing requires a complete playlist and ownership checks. The client enforces a 500-track resulting playlist limit. Concurrent changes can block a save; the draft remains available. Comment visibility and publishing respect the track's supplied metadata.
+
+## Track information
+
+Open **About track** on desktop or the track information sheet on Android to inspect supplied metadata: description, artist credits, uploader, genre, tags, BPM, release date, license and access/visibility information. Missing fields are omitted; upload dates are not substituted for release dates. Preview or blocked access does not identify the underlying restriction by itself.
+
+The waveform uses SoundCloud's supplied PNG when supported, rather than an invented waveform or local audio analysis. Click or finish a horizontal drag to seek; keyboard Left/Right moves five seconds and Home/End selects the endpoints. Seeking the current track preserves its paused state.
+
+## Links and updates
+
+- Paste SoundCloud resource URLs into search. Desktop packages register the `scrip://` handler; Android also accepts shared text and supported web links.
+- An optional desktop browser extension forwards ordinary SoundCloud link clicks to Sange; it is not installed automatically.
+- Check for updates, download the platform package and pass it to the system installer from Settings. Installation remains a separate user action.
+
+See [link setup](Installation#opening-soundcloud-links) and [in-app updates](Installation#updating-from-settings) for platform requirements.
 
 ## Appearance and extensions
 

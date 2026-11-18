@@ -38,6 +38,30 @@ For Android background failures, include device/OS, whether the screen was off, 
 
 Typing filters loaded rows. Use the collection menu's whole-collection search to fetch additional pages; watch the incomplete/progress status and continue when prompted. Catalogue filters also depend on metadata supplied by SoundCloud. Saved searches do not automatically download a whole collection.
 
+## Requests are delayed or return HTTP 429
+
+HTTP 429 means the service is limiting requests. Sange observes server cooldowns and defers affected requests while keeping the interface responsive. It uses the server's retry/reset information when available; there is no fixed wait time that applies to every response.
+
+Let the cooldown finish instead of repeatedly refreshing or signing in. App-wide cooldowns survive sign-out within the running process. A general API cooldown can also delay stream resolution and preloading; some narrower cooldowns affect only their request group.
+
+Foreground reads may retry up to twice after rate limits, selected temporary network failures or HTTP 502/503/504. Writes do not automatically retry ambiguous failures. After a failed comment or playlist write, inspect the remote result before submitting again. Repeated action clicks do not bypass SoundCloud quotas. See [request coordination details](https://github.com/sykia/sange/blob/main/docs/api-quotas.md).
+
+## Follow controls are unavailable or a subscription did not change
+
+Follow controls wait for account subscription synchronization. Retry the initial load when the control offers it. A failed follow/unfollow request retains the last confirmed state; following your own account is not supported. See [artist following](https://github.com/sykia/sange/blob/main/docs/following.md).
+
+## A track has no waveform or some information is missing
+
+Track information shows only valid supplied fields. An unavailable or unsupported waveform image falls back to the normal progress line, which remains seekable. Missing metadata does not imply a deleted track, and Sange does not synthesize a waveform or infer a release date from the upload date. See [track information](https://github.com/sykia/sange/blob/main/docs/track-information.md).
+
+## SoundCloud links stay in the browser
+
+On desktop, install the package to register the custom protocol. Ordinary HTTP(S) clicks require the optional browser bridge; the package does not take over your browser's global HTTP(S) handler. The extension does not intercept address-bar navigation. On Android, select supported domains under the app's **Open by default** settings or use **Share → Sange**. Pasting the resource URL into Sange's search is another option. See [link setup](Installation#opening-soundcloud-links).
+
+## A downloaded update will not start installation
+
+Read the update error in Settings. A missing, incomplete or changed file blocks installation; download it again. Linux installation requires `pkexec`, the matching package manager and a working authorization agent. On Android, allow APK installation from Sange if prompted, then press **Install now** again. Opening the system installer does not confirm that installation finished. See [update instructions](Installation#updating-from-settings).
+
 ## A playlist save is rejected
 
 Editing requires ownership and a complete remote playlist. Reload if another client changed the playlist. The draft is retained on detected conflicts or incomplete reads. The resulting playlist must fit the client's 500-track limit. Retry after resolving the displayed error; concurrent edits from another client can still race a save.

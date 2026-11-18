@@ -75,5 +75,40 @@ If an old build cannot download an update after the repository rename, download 
 
 See [2.0.0 release notes](https://github.com/sykia/sange/blob/main/release-notes/2.0.0.md).
 
+### Updating from Settings
+
+1. Open **Settings → Sange → Check for updates**.
+2. When a package is available, choose **Download update**. Download progress and cancellation are available.
+3. Choose **Install now** after verification, then complete the platform installation flow.
+
+The updater checks the expected package size and SHA-256 from GitHub release metadata, and checks the file again before installation. A matching package and usable digest must be available for the platform.
+
+| Platform | Installation flow |
+| --- | --- |
+| Windows | Opens the installer wizard; the result is checked on the next launch |
+| Debian / Arch Linux | Runs the package manager through `pkexec`; a working authorization agent and administrative approval are needed |
+| Android | Opens the system APK installer; if asked, allow installation from Sange and press **Install now** again |
+
+Other Linux distributions are not supported by this updater. Finish installation and restart Sange to use the installed version. If the handoff fails, use the [manual package instructions](Installation#choose-a-package). Older binaries may still need the manual fallback after the repository rename.
+
+## Opening SoundCloud links
+
+Pasting a track, playlist, station or profile URL into Sange's search works without changing browser settings.
+
+### Desktop
+
+Installed desktop packages register `scrip://open?url=<percent-encoded-SoundCloud-URL>`. Linux packages also advertise the `soundcloud` scheme; Windows setup registers `scrip` for the current user. A source checkout alone does not register these handlers. Desktop command-line arguments also accept ordinary SoundCloud URLs and forward them to the running instance.
+
+For ordinary link clicks in browser pages, an optional extension is supplied in [`packaging/browser-link-bridge/`](https://github.com/sykia/sange/tree/main/packaging/browser-link-bridge):
+
+- Chromium browsers: open the extensions page, enable developer mode and choose **Load unpacked**, selecting that directory from the downloaded/cloned source.
+- Firefox development install: open **about:debugging → This Firefox → Load Temporary Add-on** and select its `manifest.json`. Permanent Firefox distribution requires signing.
+
+Install the desktop package first. The extension converts ordinary SoundCloud link clicks into the custom protocol; it does not intercept URLs typed in the address bar. Its **Open in Sange** button can open the current SoundCloud page. Browser external-application prompts still apply. It does not fetch, transmit or store browsing data.
+
+### Android
+
+Use **Share → Sange**, paste a link into search, or select supported SoundCloud web domains in Android's **Open by default** settings as described [above](Installation#android). Domain opening requires user selection because Sange cannot verify domains owned by SoundCloud.
+
 ---
 [Next: Features →](Features) · [Troubleshooting](Troubleshooting)
