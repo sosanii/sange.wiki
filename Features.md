@@ -32,6 +32,16 @@ Local filtering searches only loaded rows. Whole-collection search is a separate
 - System media controls and Android background playback.
 - Seek using the supplied track waveform in the desktop track page or expanded Android player. If the image is missing or unsupported, the normal progress line remains available.
 
+**Hide incomplete tracks** in Settings → Sound is optional and saved across
+restarts. Enabling it immediately hides preview-only tracks from home shelves,
+feeds, collections and playlist views, and removes them from the playback queue,
+including restored waves. Global track search still shows them with a **Preview**
+label, but they are excluded from playback while the setting is enabled. If a
+stream request reveals that only a preview is available, playback skips that
+entry. Turning the setting off restores cached collection rows; it does not
+reinsert removed queue entries. The setting does not change your SoundCloud
+library or access permissions.
+
 Stream preferences select among formats actually returned by SoundCloud. They do not guarantee a bitrate. Preview-only tracks are identified; full playback does not silently substitute a preview. Preloading and temporary HLS caching are not a persistent offline library.
 
 ## Profiles, playlists and comments
@@ -82,7 +92,7 @@ Lyrics and metadata depend on their providers. Audio-reactive visuals depend on 
 
 ## Detailed guides
 
-[Recommendations](https://github.com/sykia/sange/blob/main/docs/recommendations.md) · [Library tools](https://github.com/sykia/sange/blob/main/docs/library-tools.md) · [Track search](https://github.com/sykia/sange/blob/main/docs/track-search.md) · [Queue actions](https://github.com/sykia/sange/blob/main/docs/queue-actions.md) · [Playlists and profiles](https://github.com/sykia/sange/blob/main/docs/social-and-playlists.md) · [Comments](https://github.com/sykia/sange/blob/main/docs/comments.md) · [Track page and lyrics](https://github.com/sykia/sange/blob/main/docs/track-page.md) · [Streaming preferences](https://github.com/sykia/sange/blob/main/docs/system-media-and-streaming.md) · [Discord](https://github.com/sykia/sange/blob/main/docs/discord-presence.md)
+[Recommendations](https://github.com/sosanii/sange/blob/main/docs/recommendations.md) · [Library tools](https://github.com/sosanii/sange/blob/main/docs/library-tools.md) · [Track search](https://github.com/sosanii/sange/blob/main/docs/track-search.md) · [Queue actions](https://github.com/sosanii/sange/blob/main/docs/queue-actions.md) · [Playlists and profiles](https://github.com/sosanii/sange/blob/main/docs/social-and-playlists.md) · [Comments](https://github.com/sosanii/sange/blob/main/docs/comments.md) · [Track page and lyrics](https://github.com/sosanii/sange/blob/main/docs/track-page.md) · [Streaming preferences](https://github.com/sosanii/sange/blob/main/docs/system-media-and-streaming.md) · [Discord](https://github.com/sosanii/sange/blob/main/docs/discord-presence.md)
 
 ---
 [Plugin System →](Plugin-System) · [FAQ](FAQ)

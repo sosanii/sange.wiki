@@ -6,7 +6,7 @@ No. It is an independent player using the official SoundCloud API.
 
 ## Which platforms are supported?
 
-Windows, Linux, Android and macOS. Release 2.2.0 packages cover Windows x64, Debian 13 amd64, Arch Linux x86-64, Android 9+ and macOS 14.4+ on Apple Silicon and Intel. See [Installation](Installation).
+Windows, Linux, Android and macOS. Release 2.3.0 packages cover Windows x64, Debian 13 amd64, Arch Linux x86-64, Android 9+ and macOS 14.4+ on Apple Silicon and Intel. See [Installation](Installation).
 
 ## Do I need my own API keys?
 
@@ -58,7 +58,7 @@ No. It is optional, disabled by default and available only with a local desktop 
 
 ## Can I change or redistribute Sange?
 
-The source is licensed under [GPL-3.0-only](https://github.com/sykia/sange/blob/main/LICENSE). Redistribution must meet that license and applicable third-party component licenses. See [third-party notices](https://github.com/sykia/sange/blob/main/THIRD_PARTY_NOTICES.md).
+The source is licensed under [GPL-3.0-only](https://github.com/sosanii/sange/blob/main/LICENSE). Redistribution must meet that license and applicable third-party component licenses. See [third-party notices](https://github.com/sosanii/sange/blob/main/THIRD_PARTY_NOTICES.md).
 
 ---
 [Troubleshooting](Troubleshooting) · [Architecture →](Architecture)

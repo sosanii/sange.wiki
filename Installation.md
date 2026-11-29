@@ -1,17 +1,17 @@
 [Home](Home) › Installation
 
-Download packages from [GitHub Releases](https://github.com/sykia/sange/releases/latest). The filenames below refer to **2.2.0**, whose published assets include `SHA256SUMS`. For another release, use its filenames and checksums.
+Download packages from [GitHub Releases](https://github.com/sosanii/sange/releases/latest). The filenames below refer to **2.3.0**, whose published assets include `SHA256SUMS`. For another release, use its filenames and checksums.
 
 ## Choose a package
 
-| Platform | Package for 2.2.0 |
+| Platform | Package for 2.3.0 |
 | --- | --- |
-| Windows 10/11, x64 | `Sange-2.2.0-Windows-x64.exe` |
-| Debian 13, amd64 | `Sange-2.2.0-debian13-amd64.deb` |
-| Arch Linux, x86-64 | `scrip-2.2.0-1-x86_64.pkg.tar.zst` |
-| Android 9+, API 28+ | `Sange-2.2.0-Android-universal.apk` |
-| macOS 14.4+, Apple Silicon | `Sange-2.2.0-macOS-arm64.dmg` |
-| macOS 14.4+, Intel | `Sange-2.2.0-macOS-x86_64.dmg` |
+| Windows 10/11, x64 | `Sange-2.3.0-Windows-x64.exe` |
+| Debian 13, amd64 | `Sange-2.3.0-debian13-amd64.deb` |
+| Arch Linux, x86-64 | `scrip-2.3.0-1-x86_64.pkg.tar.zst` |
+| Android 9+, API 28+ | `Sange-2.3.0-Android-universal.apk` |
+| macOS 14.4+, Apple Silicon | `Sange-2.3.0-macOS-arm64.dmg` |
+| macOS 14.4+, Intel | `Sange-2.3.0-macOS-x86_64.dmg` |
 
 macOS packages use ad-hoc signing without Apple notarization. Other Linux distributions may require a [source build](Building-from-Source); the Debian package is not a universal Linux package.
 
@@ -21,18 +21,18 @@ macOS packages use ad-hoc signing without Apple notarization. Other Linux distri
 2. Follow the installer and open Sange.
 3. [Sign in](SoundCloud-Authentication) through the browser.
 
-The public 2.2.0 installer has no publisher certificate signature. If Windows denies access, follow [installer troubleshooting](Troubleshooting#windows-installer-is-blocked-or-disappears).
+The public 2.3.0 installer has no publisher certificate signature. If Windows denies access, follow [installer troubleshooting](Troubleshooting#windows-installer-is-blocked-or-disappears).
 
 ## macOS
 
-Download the DMG for your Mac architecture, open it and copy Sange to Applications. See the [macOS guide](https://github.com/sykia/sange/blob/main/docs/macos.md) for requirements, installation and validation limits.
+Download the DMG for your Mac architecture, open it and copy Sange to Applications. See the [macOS guide](https://github.com/sosanii/sange/blob/main/docs/macos.md) for requirements, installation and validation limits.
 
 ## Debian 13
 
 In the download directory:
 
 ```sh
-sudo apt install ./Sange-2.2.0-debian13-amd64.deb
+sudo apt install ./Sange-2.3.0-debian13-amd64.deb
 ```
 
 APT resolves the dependencies declared by the package. Start **Sange** from the application menu or run `sange`. Sign-in needs a running, unlocked Secret Service such as GNOME Keyring or a compatible KWallet configuration.
@@ -42,7 +42,7 @@ APT resolves the dependencies declared by the package. Start **Sange** from the 
 In the download directory:
 
 ```sh
-sudo pacman -U ./scrip-2.2.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./scrip-2.3.0-1-x86_64.pkg.tar.zst
 ```
 
 Start **Sange** from the application menu or run `sange`. A running, unlocked Secret Service is needed for sign-in. The package remains named `scrip` for upgrade compatibility.
@@ -62,13 +62,13 @@ Download `SHA256SUMS` from the **same release** and compare the matching file en
 Windows PowerShell:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Sange-2.2.0-Windows-x64.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Sange-2.3.0-Windows-x64.exe'
 ```
 
 Linux, for example:
 
 ```sh
-sha256sum Sange-2.2.0-debian13-amd64.deb
+sha256sum Sange-2.3.0-debian13-amd64.deb
 ```
 
 If the hash differs, download the file again before installing.
@@ -77,9 +77,9 @@ If the hash differs, download the file again before installing.
 
 Install the new package over the existing installation. Do not uninstall or clear application data first. Sange retains SCrip's settings and storage identities; Android keeps `org.scrip.app` and requires the installed release's signing certificate.
 
-Windows, Linux and Android 2.0.0 and older builds allow only the former repository download path. Download 2.2.0 manually from Releases for this first upgrade. Plugins whose host version range excludes 2.2.0 need an updated manifest from their author. An expired or revoked SoundCloud session still requires sign-in.
+Version 2.2.0 and older builds allow only the former GitHub repository-owner download path. Download 2.3.0 manually from Releases for this first upgrade. Plugins whose host version range excludes 2.3.0 need an updated manifest from their author. An expired or revoked SoundCloud session still requires sign-in.
 
-See [2.2.0 release notes](https://github.com/sykia/sange/blob/main/release-notes/2.2.0.md).
+See [2.3.0 release notes](https://github.com/sosanii/sange/blob/main/release-notes/2.3.0.md).
 
 ### Updating from Settings
 
@@ -106,7 +106,7 @@ Pasting a track, playlist, station or profile URL into Sange's search works with
 
 Installed desktop packages register `scrip://open?url=<percent-encoded-SoundCloud-URL>`. Linux packages also advertise the `soundcloud` scheme; Windows setup registers `scrip` for the current user. A source checkout alone does not register these handlers. Desktop command-line arguments also accept ordinary SoundCloud URLs and forward them to the running instance.
 
-For ordinary link clicks in browser pages, an optional extension is supplied in [`packaging/browser-link-bridge/`](https://github.com/sykia/sange/tree/main/packaging/browser-link-bridge):
+For ordinary link clicks in browser pages, an optional extension is supplied in [`packaging/browser-link-bridge/`](https://github.com/sosanii/sange/tree/main/packaging/browser-link-bridge):
 
 - Chromium browsers: open the extensions page, enable developer mode and choose **Load unpacked**, selecting that directory from the downloaded/cloned source.
 - Firefox development install: open **about:debugging → This Firefox → Load Temporary Add-on** and select its `manifest.json`. Permanent Firefox distribution requires signing.
